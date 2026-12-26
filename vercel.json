@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": "{src/**,web/demo/**,data/kb/**,output/demo-runs.json}",
+      "excludeFiles": "{tests/**,eval/**,docs/**,scripts/**,.github/**,.test-logs/**,.venv/**,state/**}"
+    }
+  }
+}

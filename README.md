@@ -106,6 +106,30 @@ false positive). Arguing with an antivirus is pointless, and the limit is needed
 loop in the tests once ate 27 GB. Checked that the ceiling really holds: trying to allocate
 3 GB under a 512 MB limit exits with code 137; the kernel kills the process, the host is fine.
 
+### Public demo
+
+**Live:** https://inbox-agent-demo.vercel.app
+
+`app.py` + `src/demo.py` + `web/demo/` is a separate, stateless version for a public page (Vercel).
+The service above keeps one shared queue in SQLite, which is right for a team and wrong for
+strangers: everyone would see everyone's requests, and the first visitor would approve emails for
+the rest.
+
+- The eight examples are recorded runs of the real model with **both** answers of the person
+  (`output/demo-runs.json`, recorded by `scripts/record_demo.py`): no model calls.
+- `POST /api/run` starts the agent live. It runs only on a button press and is limited
+  (`DEMO_RUNS_PER_HOUR`, default 10 per address; `DEMO_RUNS_PER_DAY`, default 100). The counters
+  live in process memory, so with several serverless instances they are a guard against abuse, not
+  an exact quota.
+- A paused session is kept by the visitor's browser, because the agent resumes from the trace
+  anyway. The trace holds the spent budget and the action being approved, so the server signs it
+  (HMAC) and accepts back only what it issued itself, for 24 hours.
+- The prompt gets today's date. Without it the model booked "2 September" in 2024.
+
+```bash
+.venv/Scripts/python -m uvicorn app:app --env-file .env --port 7860
+```
+
 ### Docker
 
 ```bash
@@ -289,6 +313,6 @@ inbox-agent/
 ├── web/index.html           # UI: trace, confirmation card
 ├── data/kb/                 # company policies (synthetic)
 ├── eval/                    # agent scenarios + search questions
-├── tests/                   # 48 tests, not a single network call
+├── tests/                   # 76 tests, not a single network call
 └── scripts/run_tests_capped.ps1
 ```
