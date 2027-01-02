@@ -6,7 +6,7 @@ An orchestrating agent for an incoming stream. Input: a request from a person in
 (email, messenger, webhook). Output: **an action taken**: a reply with a link to the relevant
 policy, a created task, a scheduled meeting, or a case honestly handed to a person.
 
-It continues `ai-request-classifier`. That one classifies, and a person still does the rest.
+It continues [`request-classifier-ai`](https://github.com/LeonidShamarin/request-classifier-ai). That one classifies, and a person still does the rest.
 This one **acts**, and the main question of the project is not "can the model call functions"
 but: **what stops it from doing something stupid.**
 
@@ -299,6 +299,7 @@ the full set it turned out to cost 8 p.p. of recall for nothing.
 
 ```
 inbox-agent/
+├── app.py                   # Vercel entry point of the public demo
 ├── main.py                  # CLI: ask / inbox / serve / eval
 ├── src/
 │   ├── agent.py             # the loop: budgets, pause, resume from the trace
@@ -310,6 +311,8 @@ inbox-agent/
 │   ├── config.py            # budgets
 │   ├── evaluate.py          # search and behaviour metrics
 │   └── app.py               # FastAPI
+├── src/demo.py              # public demo: no state on the server
+├── web/demo/index.html      # the demo page
 ├── web/index.html           # UI: trace, confirmation card
 ├── data/kb/                 # company policies (synthetic)
 ├── eval/                    # agent scenarios + search questions
